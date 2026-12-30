@@ -1,0 +1,22 @@
+name: New dependency report
+description: "Comments on a pull request with the stars, commits, contributors and star history of each dependency that it adds."
+author: gitdebt
+branding:
+  icon: trending-up
+  color: red
+inputs:
+  comment:
+    description: "`true` writes the report as one comment on the pull request and keeps it current. `false` writes only the job summary."
+    default: "true"
+  max:
+    description: The most dependencies in one report.
+    default: "20"
+  token:
+    description: Reads the dependency changes and writes the comment.
+    default: ${{ github.token }}
+outputs:
+  count:
+    description: The number of dependencies that the pull request adds.
+runs:
+  using: node24
+  main: src/main.mjs

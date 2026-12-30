@@ -1,0 +1,8 @@
+{
+  "name": "example",
+  "private": true,
+  "description": "The example pull request of this repository adds dependencies here",
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
