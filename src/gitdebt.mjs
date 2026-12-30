@@ -65,7 +65,8 @@ export async function factsOf(repo, deadline) {
     report = await request(`/api/repos/${repo}/report.md`);
   }
   if (report.status !== 200) return null;
-  const from = new Date(Date.now() - 30 * DAY_MS).toISOString().slice(0, 10);
+  // `from` is a day of the window itself, so 30 days start 29 days ago.
+  const from = new Date(Date.now() - 29 * DAY_MS).toISOString().slice(0, 10);
   const [health, stars] = await Promise.all([
     request(`/api/repos/${repo}/health.json`),
     request(`/api/repos/${repo}/stars.json?from=${from}`),
